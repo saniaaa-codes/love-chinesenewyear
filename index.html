@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新年快乐 ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ff4d6d, #ff8fab);
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.countdown {
+    font-size: 24px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* Falling hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>新年快乐，亲爱的 😘</h1>
+
+    <p>
+    今年的愿望清单很简单：<br><br>
+    更多见你<br>
+    更多抱你<br>
+    更多亲你 💋<br><br>
+
+    May this year bring you 发财 and good luck,<br>
+    but careful… because I might steal all your kisses instead of your 红包 😏<br><br>
+
+    新的一年，请继续做我的唯一。<br>
+    Deal? ❤️
+    </p>
+
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<script>
+// ===== COUNTDOWN CHINESE NEW YEAR =====
+// Set tanggal Chinese New Year berikutnya (contoh: 17 Feb 2026)
+let newYearDate = new Date("Feb 17, 2026 00:00:00").getTime();
+
+let countdownFunction = setInterval(function() {
+    let now = new Date().getTime();
+    let distance = newYearDate - now;
+
+    let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+    "Countdown to Chinese New Year: " +
+    days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+    if (distance < 0) {
+        clearInterval(countdownFunction);
+        document.getElementById("countdown").innerHTML = "新年快乐 ❤️";
+    }
+}, 1000);
+
+
+// ===== FALLING HEARTS =====
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
